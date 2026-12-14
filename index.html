@@ -534,4 +534,33 @@
         const goodSpray = rainProb < 40 && maxW <= 16;
 
         forecastHTML += `
-          <div class="forecast-row" style="animati
+          <div class="forecast-row" style="animation-delay: ${i * 0.06}s;">
+            <div><strong>${dayName}</strong> <span style="color:#6b7280;font-size:0.85rem;">(${toBn(minT)}°-${toBn(maxT)}°C)</span></div>
+            <div>🌧️ ${toBn(rainProb)}%</div>
+            <div><span class="tag ${goodSpray ? 'tag-ok' : 'tag-no'}">${goodSpray ? 'স্প্রে উপযোগী' : 'সতর্কতা'}</span></div>
+          </div>
+        `;
+      }
+      document.getElementById("forecast-list").innerHTML = forecastHTML;
+    }
+
+    function speakAdvice() {
+      if (!('speechSynthesis' in window)) {
+        alert("আপনার ফোনে ভয়েস সুবিধা কাজ করছে না।");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(currentSpokenText);
+      utter.lang = "bn-BD";
+      utter.rate = 0.95;
+      window.speechSynthesis.speak(utter);
+    }
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
+
+    loadWeather();
+  </script>
+</body>
+</html>
